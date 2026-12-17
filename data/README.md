@@ -8,6 +8,7 @@
 | `split/` | The renders copied into `train/` (1,103) and `val/` (297). Made by `python tools/make_split.py`, not stored in git | 1,400 |
 | `real/` | Test photos from Open Images V7, 30 per class, 384 x 384 | 210 |
 | `demo/` | Spare Open Images photos for the demo, not in the test set. None for desk_table | 6 |
+| `generated/` | 3D models made from the six `demo/` photos with Stable Fast 3D (16 Dec 2026, default settings, one attempt each), 20 renders of each, render settings and generation times | 120 |
 
 - Classes: bag, bottle, chair, cup_mug, desk_table, laptop, phone.
 - The split holds out one whole 3D model per class, so no model is in both `train` and `val`.

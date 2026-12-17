@@ -18,6 +18,10 @@ In this setup the renders did not help: the more of the network was trained on t
 | CLIP zero-shot, no training | - | 97.1% | 93.9 to 98.7 |
 | Chance | 14.3% | 14.3% | |
 
+**Photo to 3D, small test.** Six photos outside the test set were turned into textured 3D models with
+[Stable Fast 3D](https://huggingface.co/spaces/stabilityai/stable-fast-3d) and rendered 20 times each. The main model labelled
+60 of the 120 renders correctly. With only six objects this is an illustration, not a measurement.
+
 ## How to run
 Tested with Python 3.11 on a Mac with Apple silicon.
 
@@ -26,7 +30,7 @@ pip install -r requirements.txt
 python tools/make_split.py
 jupyter notebook sim2real.ipynb
 ```
-Then choose Run All. It takes about 4 minutes and writes the figures and `results.csv` to `figures/`.
+Then choose Run All. It takes about 5 minutes and writes the figures and `results.csv` to `figures/`.
 - On another computer, change `device = "mps"` in the first code cell to `"cuda"` or `"cpu"`. Numbers may then differ slightly.
 - The first run downloads the ResNet-18 weights and the CLIP weights (about 605 MB).
 - The small apartment test (section 8) is skipped, because those photos show personal papers and are not published.
