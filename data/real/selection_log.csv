@@ -1,0 +1,476 @@
+class,candidate,image_id,decision,reason
+bag,1,0c5252741a6c4875,test,
+bag,2,d234c9910bfeab1b,test,
+bag,3,2c54aae27815c7cf,test,
+bag,4,06239f3cf9797d4b,test,
+bag,5,da98bcff05dddb9b,test,
+bag,6,eb3f49c900952dc6,test,
+bag,7,dd7c3ca5be22f62d,test,
+bag,8,15e07f2f05a82567,test,
+bag,9,85509555d3012fb8,test,
+bag,10,51efb3bb3d3263ec,test,
+bag,11,410b88fc39caac23,test,
+bag,12,5e214993ed502567,rejected,object unclear
+bag,13,2252a2d826c2d45f,test,
+bag,14,7d230791dc68875a,test,
+bag,15,6419c4b3a6e8011f,test,
+bag,16,10694200052583cb,test,
+bag,17,ac52b9e4845e594b,test,
+bag,18,4688803c1e86f7bc,test,
+bag,19,3cb39d23323eb67e,test,
+bag,20,43b2c2a9545dd1e5,rejected,"plastic wrap, not a carry bag"
+bag,21,b08f43b1621201c6,test,
+bag,22,72180cab74a8ba19,test,
+bag,23,683fe6ecb7f28838,test,
+bag,24,06a4a9b49707a673,test,
+bag,25,01e90fc868442e33,test,
+bag,26,95ec60c0a5e4ae6b,test,
+bag,27,b3e297818dba940f,test,
+bag,28,3da7da182200a0ec,test,
+bag,29,7ef5616e41f0de19,test,
+bag,30,1aa1adc07051cfde,test,
+bag,31,142d217fff4ec9b6,test,
+bag,32,189d0888e7e0f7e9,test,
+bag,33,037015b5b6520ed1,rejected,product packaging
+bag,34,19543c00b7ec8dfe,demo,
+bag,35,6c24df6b3bdb9d7c,not needed,
+bag,36,e299de639fcee0be,not needed,
+bag,37,64cef5e1b2c66fe9,not needed,
+bag,38,e3fd1e2ac5365e5a,not needed,
+bag,39,db4890eb2a025dfd,not needed,
+bag,40,c4947456b262a24e,rejected,paper craft of a bag
+bag,41,4046869aa7ca8fc7,not needed,
+bag,42,41eec9032c436929,not needed,
+bag,43,9a822554446eb3eb,not needed,
+bag,44,4dbe72e07ece9d4c,not needed,
+bag,45,e51df79e9319a020,not needed,
+bag,46,20b33e34a024a1c2,not needed,
+bag,47,0040009ad56c2bc2,not needed,
+bag,48,ef92cb6a751c6f98,not needed,
+bag,49,92437297453398ff,rejected,gift wrap
+bag,50,59c4a38173589711,not needed,
+bag,51,74b584ef606d3ec4,not needed,
+bag,52,afe6eb2f6c11f6c0,rejected,shoes equally prominent
+bag,53,88cd880c39aa40a9,rejected,product packaging
+bag,54,c16fba495ec53265,not needed,
+bag,55,c15233541f66cdc3,not needed,
+bottle,1,049d99faa622b032,test,
+bottle,2,d49c6e373e852c2b,test,
+bottle,3,25275432b3ec6f9b,rejected,salt shaker
+bottle,4,17135174fbbf3301,test,
+bottle,5,a633844ae3f4db09,rejected,jar
+bottle,6,226c1da5f2df11c7,test,
+bottle,7,8cbf6740c3accfc6,rejected,can
+bottle,8,c6e01d1d78d12de9,test,
+bottle,9,777d9d76ca6113ac,test,
+bottle,10,5276ea5e873ec191,test,
+bottle,11,875349078c8c6701,test,
+bottle,12,45117780de31459a,test,
+bottle,13,3f68d660d5fd07e5,test,
+bottle,14,c914001730777e42,rejected,jar
+bottle,15,78be3cbbf29825e7,test,
+bottle,16,b02546fa8b0787a2,test,
+bottle,17,1850d0e51705ac0d,test,
+bottle,18,3cf987ac62a42adf,test,
+bottle,19,084b363c71a7f958,test,
+bottle,20,50c0057044d205ff,rejected,filtered photo that looks like a drawing
+bottle,21,024fc048dd1cb61a,rejected,glass as large as bottle
+bottle,22,26c4922f39ba3313,test,
+bottle,23,9b86a34a9f2a50c1,test,
+bottle,24,d973420311b00730,rejected,pouch
+bottle,25,7a4b3382f60810ef,rejected,jar
+bottle,26,bc12a93a68990e05,test,
+bottle,27,e87f463a26308ae6,test,
+bottle,28,537c4be8bd3a4226,test,
+bottle,29,19a9c18bb631cf3f,test,
+bottle,30,10fd5df6c15ddcad,test,
+bottle,31,b5bbb96eefd779eb,rejected,glass as large as bottle
+bottle,32,2ca98d21a076b2ce,rejected,glasses as large as bottle
+bottle,33,46fc50890b21bb87,rejected,cosmetic jar
+bottle,34,aad46b855c5e9dd2,test,
+bottle,35,03abc39ad2c14097,test,
+bottle,36,9e9b988b8b08ce04,test,
+bottle,37,0e42b381c50a007d,rejected,jar
+bottle,38,6e7e4c0d70cad406,test,
+bottle,39,7ff76c84761e761e,rejected,glass as large as bottle
+bottle,40,69ebf1893ec9592b,rejected,glass as large as bottle
+bottle,41,63f06bca0bd7c1f9,test,
+bottle,42,2a25c51901be9c65,test,
+bottle,43,5989fb934598c1a7,test,
+bottle,44,c234395233a77dc3,demo,
+bottle,45,34ca3219d7b67f16,test,
+bottle,46,5e38eaa878a0d4f1,not needed,
+bottle,47,0790092f10116349,not needed,
+bottle,48,3b2ad72f79a67af1,not needed,
+bottle,49,7317d6ca86ffae2f,not needed,
+bottle,50,95dfd67c5a379231,not needed,
+bottle,51,6b314080cc535053,not needed,
+bottle,52,5a12f482fa8e6d9d,not needed,
+bottle,53,758de2f0c9fda72a,not needed,
+bottle,54,8be3c2ce1345f643,not needed,
+bottle,55,ed6d0b787addda0c,not needed,
+chair,1,bbe447d187440a43,test,
+chair,2,bd437d007b4cc13b,test,
+chair,3,ab07d87b9ad02c90,test,
+chair,4,a74df6e5b81298a8,test,
+chair,5,a9c97eb63fe25558,test,
+chair,6,75d9cdc5ec085f7b,test,
+chair,7,0f0ac86e941a5450,test,
+chair,8,cfbec9a293d2ee73,test,
+chair,9,45d25f290b3eff63,test,
+chair,10,2e71a8791610c237,test,
+chair,11,571e87b93aecab33,test,
+chair,12,5acd2f7fb6792c67,test,
+chair,13,efe351215ea4d422,test,
+chair,14,78f6be0b4c2490ff,test,
+chair,15,e46ae5193b5b48dc,rejected,object unclear
+chair,16,bd402a7cf722550f,test,
+chair,17,85c70407151b1743,rejected,TV equally prominent
+chair,18,cba9d69e6a1b1687,test,
+chair,19,e2e3d3948f911e04,test,
+chair,20,9ab63c90197e9c34,rejected,looks computer-generated
+chair,21,6ad3d3e6690da1c8,test,
+chair,22,431b4faaaf8350f7,test,
+chair,23,c3d4a0c567506ef3,test,
+chair,24,c14e8bf7b5f64110,test,
+chair,25,5ea13fbbd1a1474f,test,
+chair,26,247cc24e5caa3fe3,rejected,object mostly cut off
+chair,27,0862471ef65469cb,test,
+chair,28,a3e30cb3277ae868,test,
+chair,29,de8a8b01519aea3d,test,
+chair,30,14e68717e57a8689,test,
+chair,31,471c62c6ff2321de,rejected,stove larger than chair
+chair,32,71af6c430bfdb4f4,rejected,rows of seats
+chair,33,d4f7d443668dab35,test,
+chair,34,73d3935f50d7ce45,test,
+chair,35,3e0c8c781400919e,test,
+chair,36,0dd09cf15ce15412,test,
+chair,37,826f7a5bd12a580b,rejected,computer-generated
+chair,38,2c11ad18e93ab0b2,demo,
+chair,39,e5202194c09bf353,not needed,
+chair,40,343cfc8c32c8ad59,not needed,
+chair,41,48f051819927ee14,not needed,
+chair,42,06e011fbb8d24f19,not needed,
+chair,43,7673615dd07a3fcf,rejected,chair or table unclear
+chair,44,4f2de2c8d5919331,not needed,
+chair,45,c00738667dfdb1ae,not needed,
+chair,46,07a550a345299a05,not needed,
+chair,47,ec5d49cb58917612,not needed,
+chair,48,ad0c23660042b30d,rejected,throne and altar
+chair,49,24fd5374dd3aa5be,not needed,
+chair,50,bed2c0a712e5ed83,not needed,
+chair,51,70df06631b63e502,not needed,
+chair,52,39f2c5bff9b37eae,not needed,
+chair,53,29c742032dc416b0,not needed,
+chair,54,362bc31f16b2d608,not needed,
+chair,55,db9a78967a5e5d5d,not needed,
+cup_mug,1,532ad07005f32168,test,
+cup_mug,2,330b0cc5e49daac6,test,
+cup_mug,3,0b6008127f1034f7,rejected,only the drink is visible
+cup_mug,4,b33a528054a4fcb8,test,
+cup_mug,5,bcb52a962e3bed87,test,
+cup_mug,6,fb2bf2ad2a5b00f1,test,
+cup_mug,7,f11d5d1588572cd1,test,
+cup_mug,8,c8e79ea5ff4aa4c8,test,
+cup_mug,9,e6b69ceea4952ad5,test,
+cup_mug,10,bbd158981b49f3ab,test,
+cup_mug,11,e1ffa13fb120c12b,test,
+cup_mug,12,0864de36d6df03db,test,
+cup_mug,13,68ac8c919a3afd55,test,
+cup_mug,14,00d03e88b1d2f7a3,test,
+cup_mug,15,bd335e20e9c9790d,test,
+cup_mug,16,be5ba48c501a7ea5,test,
+cup_mug,17,286de7c921469cec,test,
+cup_mug,18,050631743357d5f0,test,
+cup_mug,19,35f0c320709d6234,test,
+cup_mug,20,1e6104d5518cb3f9,test,
+cup_mug,21,b416a47f0601aa8f,test,
+cup_mug,22,c3ca80e731f9a7bf,test,
+cup_mug,23,8fa9185c5819d7e0,test,
+cup_mug,24,536d4d20aa48fb9b,test,
+cup_mug,25,9e66e9a2bbc72972,test,
+cup_mug,26,51d504c4caf76111,test,
+cup_mug,27,5e7860330b1ce233,test,
+cup_mug,28,25fea7a6877c06d9,test,
+cup_mug,29,34aebaebe39bfaf0,test,
+cup_mug,30,c9592bd0cadec1c8,test,
+cup_mug,31,f864f023cb5cf02d,test,
+cup_mug,32,6e64f997d2d451ee,demo,
+cup_mug,33,de578e711d5d2712,not needed,
+cup_mug,34,31d8dfb14bc8b359,not needed,
+cup_mug,35,044f1f1bc305606e,not needed,
+cup_mug,36,fa72c0c5c7ef9733,not needed,
+cup_mug,37,30684018da0c5afd,not needed,
+cup_mug,38,2a28a37db2df5465,not needed,
+cup_mug,39,7e956a04c4e6f886,not needed,
+cup_mug,40,c8a27da158d0487f,not needed,
+cup_mug,41,ef02d574fcec8ae1,not needed,
+cup_mug,42,b4dcf1d01b41a4e0,not needed,
+cup_mug,43,0268212bd9a7224f,not needed,
+cup_mug,44,6100e4d81194c50d,not needed,
+cup_mug,45,d728be97da33a806,not needed,
+cup_mug,46,dcfde2bc6b8fbe8d,not needed,
+cup_mug,47,289a6c39544ca913,not needed,
+cup_mug,48,837b7fe2d0240f7f,not needed,
+cup_mug,49,1293e16aab785aca,not needed,
+cup_mug,50,e3ca7de8aa638f6a,not needed,
+cup_mug,51,d84959a4463cd32f,not needed,
+cup_mug,52,f6f887779874198f,not needed,
+cup_mug,53,b1072d33aeb8faf9,not needed,
+cup_mug,54,918243606f0960b7,not needed,
+cup_mug,55,42894a81eca95732,not needed,
+desk_table,1,eb99cee1f01b08ff,rejected,"not a clear desk or table (cabinet, game table, or another object dominates)"
+desk_table,2,b499182ee39701e0,rejected,"not a clear desk or table (cabinet, game table, or another object dominates)"
+desk_table,3,19154348693be6b6,test,
+desk_table,4,67a1fdc95d9da15b,test,
+desk_table,5,49b9aa64ac5e9bdd,rejected,"not a clear desk or table (cabinet, game table, or another object dominates)"
+desk_table,6,4f73ea854581dd94,rejected,"not a clear desk or table (cabinet, game table, or another object dominates)"
+desk_table,7,69bc2a198e0b647e,rejected,"not a clear desk or table (cabinet, game table, or another object dominates)"
+desk_table,8,548b3e8e3ffafa11,rejected,"not a clear desk or table (cabinet, game table, or another object dominates)"
+desk_table,9,b8bcafc08211d0d2,rejected,"not a clear desk or table (cabinet, game table, or another object dominates)"
+desk_table,10,b74ffc03197b2882,rejected,"not a clear desk or table (cabinet, game table, or another object dominates)"
+desk_table,11,5f41c44c3d8efcd8,test,
+desk_table,12,e7d31d4d5be667ff,rejected,"not a clear desk or table (cabinet, game table, or another object dominates)"
+desk_table,13,1f452b4c621cb8a3,rejected,"not a clear desk or table (cabinet, game table, or another object dominates)"
+desk_table,14,d0c153d02c2c62f5,rejected,"not a clear desk or table (cabinet, game table, or another object dominates)"
+desk_table,15,50b5d26d980d6b1d,rejected,"not a clear desk or table (cabinet, game table, or another object dominates)"
+desk_table,16,bb75ab1875c72bb3,rejected,"not a clear desk or table (cabinet, game table, or another object dominates)"
+desk_table,17,73c4177f9fa2af3c,rejected,"not a clear desk or table (cabinet, game table, or another object dominates)"
+desk_table,18,e4d4b39029e83a30,rejected,"not a clear desk or table (cabinet, game table, or another object dominates)"
+desk_table,19,b6798d4660eb5072,rejected,"not a clear desk or table (cabinet, game table, or another object dominates)"
+desk_table,20,d7c610b5008dcb29,rejected,"not a clear desk or table (cabinet, game table, or another object dominates)"
+desk_table,21,ce10b909451393b7,rejected,"not a clear desk or table (cabinet, game table, or another object dominates)"
+desk_table,22,c6c306a4058cefa5,rejected,"not a clear desk or table (cabinet, game table, or another object dominates)"
+desk_table,23,0836a2a0b49e3d2d,rejected,"not a clear desk or table (cabinet, game table, or another object dominates)"
+desk_table,24,4efbf3d3374b6f2a,rejected,"not a clear desk or table (cabinet, game table, or another object dominates)"
+desk_table,25,32de943e506f5f39,rejected,"not a clear desk or table (cabinet, game table, or another object dominates)"
+desk_table,26,6b2f6bf7536e2185,rejected,"not a clear desk or table (cabinet, game table, or another object dominates)"
+desk_table,27,440cb734e1776e96,rejected,"not a clear desk or table (cabinet, game table, or another object dominates)"
+desk_table,28,510d2bd2ecab16fb,rejected,"not a clear desk or table (cabinet, game table, or another object dominates)"
+desk_table,29,366d808b8be847aa,test,
+desk_table,30,676640538ee682d7,rejected,"not a clear desk or table (cabinet, game table, or another object dominates)"
+desk_table,31,b719d39a1f5a3ac0,test,
+desk_table,32,4b03233bd0db4335,rejected,"not a clear desk or table (cabinet, game table, or another object dominates)"
+desk_table,33,27eaa775b1dfdff1,rejected,"not a clear desk or table (cabinet, game table, or another object dominates)"
+desk_table,34,71b37115872dac1a,test,
+desk_table,35,84ab4adfbd0683e5,rejected,"not a clear desk or table (cabinet, game table, or another object dominates)"
+desk_table,36,5a883350d0ae01a3,rejected,"not a clear desk or table (cabinet, game table, or another object dominates)"
+desk_table,37,9dca2c449e7c6a0f,test,
+desk_table,38,c56d9aeaa3a2b347,rejected,"not a clear desk or table (cabinet, game table, or another object dominates)"
+desk_table,39,3bfa3617c08dc3db,rejected,"not a clear desk or table (cabinet, game table, or another object dominates)"
+desk_table,40,a50e64150701cf38,rejected,"not a clear desk or table (cabinet, game table, or another object dominates)"
+desk_table,41,6027151bf6168316,test,
+desk_table,42,7f506a9f2dbf7c9b,rejected,"not a clear desk or table (cabinet, game table, or another object dominates)"
+desk_table,43,32a5a75aff331bbc,rejected,"not a clear desk or table (cabinet, game table, or another object dominates)"
+desk_table,44,e916dd0b766b2f40,test,
+desk_table,45,384c40047ff7c36f,test,
+desk_table,46,ce02085e045c39a6,test,
+desk_table,47,8ca97ce5494d7050,test,
+desk_table,48,d0267a07a2de3265,rejected,"not a clear desk or table (cabinet, game table, or another object dominates)"
+desk_table,49,fcfbd8e754fea64f,rejected,"not a clear desk or table (cabinet, game table, or another object dominates)"
+desk_table,50,65fc3f65360880d8,test,
+desk_table,51,57a195b110e42fc9,rejected,"not a clear desk or table (cabinet, game table, or another object dominates)"
+desk_table,52,52486e3737d01dc2,rejected,"not a clear desk or table (cabinet, game table, or another object dominates)"
+desk_table,53,3761be3886dc95e9,test,
+desk_table,54,94a106d8180f4fe3,rejected,"not a clear desk or table (cabinet, game table, or another object dominates)"
+desk_table,55,cb8d13abdf9c77d2,rejected,"not a clear desk or table (cabinet, game table, or another object dominates)"
+desk_table,56,cd37b4cff01abf76,rejected,"not a clear desk or table (cabinet, game table, or another object dominates)"
+desk_table,57,9627e4edac0fc0f0,rejected,"not a clear desk or table (cabinet, game table, or another object dominates)"
+desk_table,58,71d35c01e3b47a47,test,
+desk_table,59,be73b83c3f58d469,test,
+desk_table,60,329eb1c79bca4679,rejected,"not a clear desk or table (cabinet, game table, or another object dominates)"
+desk_table,61,5a395a5b1773174c,test,
+desk_table,62,dabdbedf43ac5327,test,
+desk_table,63,d0e8116612133dae,test,
+desk_table,64,fdd6b016045ea8bf,rejected,"not a clear desk or table (cabinet, game table, or another object dominates)"
+desk_table,65,75d6a6725a7e0516,test,
+desk_table,66,0078c798538a29af,test,
+desk_table,67,803f054a8399a88a,rejected,"not a clear desk or table (cabinet, game table, or another object dominates)"
+desk_table,68,71e89cf3bfb051e8,rejected,"not a clear desk or table (cabinet, game table, or another object dominates)"
+desk_table,69,58cb76ae4fa50b45,test,
+desk_table,70,aa8c0dc927176fdc,rejected,"not a clear desk or table (cabinet, game table, or another object dominates)"
+desk_table,71,3b0d1e6057952b39,rejected,"not a clear desk or table (cabinet, game table, or another object dominates)"
+desk_table,72,a29b2efa7e1cf1fb,rejected,"not a clear desk or table (cabinet, game table, or another object dominates)"
+desk_table,73,78a5d9380a1c9d64,rejected,"not a clear desk or table (cabinet, game table, or another object dominates)"
+desk_table,74,e6a3eb894b0b9a4c,rejected,"not a clear desk or table (cabinet, game table, or another object dominates)"
+desk_table,75,05162e062160ac34,rejected,"not a clear desk or table (cabinet, game table, or another object dominates)"
+desk_table,76,caf3a7938d18fb48,rejected,"not a clear desk or table (cabinet, game table, or another object dominates)"
+desk_table,77,e7e4cc25ea867b23,rejected,"not a clear desk or table (cabinet, game table, or another object dominates)"
+desk_table,78,456b98a5010e4258,rejected,"not a clear desk or table (cabinet, game table, or another object dominates)"
+desk_table,79,8a632bf063184d1c,rejected,"not a clear desk or table (cabinet, game table, or another object dominates)"
+desk_table,80,bd9c7d739ef7ae7e,rejected,"not a clear desk or table (cabinet, game table, or another object dominates)"
+desk_table,81,337a254cb69a2a43,rejected,"not a clear desk or table (cabinet, game table, or another object dominates)"
+desk_table,82,eb13c121a0995f2a,test,
+desk_table,83,fbb69bb2e97691a3,rejected,"not a clear desk or table (cabinet, game table, or another object dominates)"
+desk_table,84,849acc3b85c9ac00,rejected,"not a clear desk or table (cabinet, game table, or another object dominates)"
+desk_table,85,41d15542fb483f07,rejected,"not a clear desk or table (cabinet, game table, or another object dominates)"
+desk_table,86,7fb17d94348f7ee0,rejected,"not a clear desk or table (cabinet, game table, or another object dominates)"
+desk_table,87,961088f3eeacb4d6,test,
+desk_table,88,3da8d61c1402ad41,test,
+desk_table,89,d097d76416a2ff10,rejected,"not a clear desk or table (cabinet, game table, or another object dominates)"
+desk_table,90,4b73b48c7858ae18,test,
+desk_table,91,3cc678bcb7fba129,rejected,"not a clear desk or table (cabinet, game table, or another object dominates)"
+desk_table,92,0a5491015b4ba5c4,rejected,"not a clear desk or table (cabinet, game table, or another object dominates)"
+desk_table,93,6a72afe97d27d3b6,rejected,"not a clear desk or table (cabinet, game table, or another object dominates)"
+desk_table,94,2623415850b406cf,rejected,"not a clear desk or table (cabinet, game table, or another object dominates)"
+desk_table,95,8ed48d720cfadaad,rejected,"not a clear desk or table (cabinet, game table, or another object dominates)"
+desk_table,96,d4e4e1b1e4928a39,test,
+desk_table,97,ae6e4e5b7d4e9b6a,rejected,"not a clear desk or table (cabinet, game table, or another object dominates)"
+desk_table,98,f701b6ac595a0361,rejected,"not a clear desk or table (cabinet, game table, or another object dominates)"
+desk_table,99,7be1478d06db6fe9,rejected,"not a clear desk or table (cabinet, game table, or another object dominates)"
+desk_table,100,e1317aaab23a87cc,rejected,"not a clear desk or table (cabinet, game table, or another object dominates)"
+desk_table,101,e45b3905369ce768,rejected,"not a clear desk or table (cabinet, game table, or another object dominates)"
+desk_table,102,31c010689f461b0f,rejected,"not a clear desk or table (cabinet, game table, or another object dominates)"
+desk_table,103,daa58f699344ba57,test,
+desk_table,104,dda365b3b678eff7,rejected,"not a clear desk or table (cabinet, game table, or another object dominates)"
+desk_table,105,45577cf10f4eac50,rejected,"not a clear desk or table (cabinet, game table, or another object dominates)"
+desk_table,106,8b0612db89f0c4cd,rejected,"not a clear desk or table (cabinet, game table, or another object dominates)"
+desk_table,107,615982b9217ebf35,test,
+desk_table,108,5c8ace72a20ac3bb,rejected,"not a clear desk or table (cabinet, game table, or another object dominates)"
+desk_table,109,6d0c11d516816803,test,
+desk_table,110,03d9eaadefad5eaf,not needed,
+desk_table,111,8297101c71d8e670,not needed,
+desk_table,112,7f312a3cf241e544,not needed,
+desk_table,113,58ea19e8d170f240,not needed,
+desk_table,114,99e831d793c25864,not needed,
+desk_table,115,134a5612209dcdb0,not needed,
+desk_table,116,bb0d5f4ecec3aa9c,not needed,
+desk_table,117,0ea09f89912ba454,not needed,
+desk_table,118,60a28402f4388a73,not needed,
+desk_table,119,b6a0514be1e661f2,not needed,
+desk_table,120,d09f991af0e937c4,not needed,
+desk_table,121,20d5897655ffeb17,not needed,
+desk_table,122,2ae238b71916605f,not needed,
+desk_table,123,510bec4ae1b99db6,not needed,
+desk_table,124,c52a49bffbbab6ba,not needed,
+desk_table,125,98e7d9b479a3f62f,not needed,
+desk_table,126,51068db20473b940,not needed,
+desk_table,127,16eda848cd4dc979,not needed,
+desk_table,128,1a737cf3dc3fb996,not needed,
+desk_table,129,4183bd3518da1437,not needed,
+desk_table,130,248568a890a5397e,not needed,
+desk_table,131,282171b79b7ede6c,not needed,
+desk_table,132,bafd24ec4ba280cb,not needed,
+desk_table,133,90185fe02411fc8d,not needed,
+desk_table,134,95c47a504820d8f3,not needed,
+desk_table,135,0ab266f92baec71c,not needed,
+desk_table,136,53183ad6d92eeba7,not needed,
+desk_table,137,f8e8f47ae2806348,not needed,
+desk_table,138,7ebe646d3bd3dd17,not needed,
+desk_table,139,1d76192d9c7a985e,not needed,
+desk_table,140,c2d21f63fc61294b,not needed,
+desk_table,141,1fe42568c60af74e,not needed,
+desk_table,142,4b0b0b6d35723250,not needed,
+desk_table,143,d1f4b2a5a6e17f24,not needed,
+desk_table,144,80e747fc6d685676,not needed,
+desk_table,145,53f9fa304263f470,not needed,
+desk_table,146,86a04383ea767750,not needed,
+desk_table,147,93641625fc063e6c,not needed,
+desk_table,148,92909cf1bfdfdb32,not needed,
+desk_table,149,78b957aaaef79d41,not needed,
+desk_table,150,084d79827d3d15d3,not needed,
+desk_table,151,8c645dd8da92ec0b,not needed,
+desk_table,152,97c4c3df2b76945f,not needed,
+desk_table,153,c4ba0f8728db202f,not needed,
+desk_table,154,a87aca1e7cedbff6,not needed,
+laptop,1,041c3baee925befd,rejected,palmtop
+laptop,2,a28daae055d8d934,test,
+laptop,3,4052407c81eded9c,rejected,tablet with keyboard
+laptop,4,85788b2e228e3deb,test,
+laptop,5,30fbec4e8c9fb7ba,test,
+laptop,6,5cbc14f3dcd8327a,test,
+laptop,7,704985f35fc46d76,test,
+laptop,8,c257c1aeda3e34e3,test,
+laptop,9,96dac0044fbddc36,rejected,handheld PC
+laptop,10,22ff8a252588f3d7,test,
+laptop,11,2629307fc2873a18,test,
+laptop,12,e32d76c269458449,test,
+laptop,13,435d906eb2bbc878,test,
+laptop,14,2b73260fcddd14d9,test,
+laptop,15,f4d67cf4d192ff37,test,
+laptop,16,0517967a67471731,test,
+laptop,17,ac7d90042051e430,rejected,game console
+laptop,18,f3b046e9144b39e9,test,
+laptop,19,c758ccafa1e7b42b,test,
+laptop,20,8f1c64a968fcc347,test,
+laptop,21,a7e5d2727af4299d,test,
+laptop,22,b6904c440071e732,test,
+laptop,23,eff66ec82c3bbc6a,test,
+laptop,24,4bd22ced20a97685,test,
+laptop,25,3c36839f4b54a72e,rejected,monitor and keyboard
+laptop,26,cabd41010f4d6815,test,
+laptop,27,07a3af0cfed5a061,test,
+laptop,28,cb85672f60288c87,test,
+laptop,29,b6ab01e24cac855b,test,
+laptop,30,77959a5faa8067fd,test,
+laptop,31,da8da60dbf1f44e9,rejected,handheld PC
+laptop,32,8975f565d52b58c2,rejected,object unclear
+laptop,33,e7f7da97ef95a501,test,
+laptop,34,def215709bcd2bd6,test,
+laptop,35,71cfc418fbbd5ed5,rejected,only a screen visible
+laptop,36,ee24fde6d019840d,test,
+laptop,37,67aa06cda243c64f,rejected,object unclear
+laptop,38,1f24427d545bd5ca,test,
+laptop,39,b663492318c1a762,test,
+laptop,40,52b7d4f2bf55acfe,demo,
+laptop,41,91f8268c7025b37c,not needed,
+laptop,42,dca9923a8de941ad,not needed,
+laptop,43,1f5bcc4ff6e0e48c,not needed,
+laptop,44,1cb176b5ab13ff99,not needed,
+laptop,45,403c0bde381da99d,rejected,monitor equally prominent
+laptop,46,8b031007bf62947a,not needed,
+phone,1,25f198382f3b0115,rejected,drawn mock-up
+phone,2,288d0619abeb57ed,test,
+phone,3,5825bc5eb83d4152,test,
+phone,4,bbaf3d7563230044,test,
+phone,5,2da1a08cca90718b,test,
+phone,6,3a6ca08200ecde01,test,
+phone,7,65660b64efe6da8e,test,
+phone,8,596499cd177c35d8,test,
+phone,9,0133239017fa03d7,test,
+phone,10,863522fb6ff78a46,test,
+phone,11,bc5d9dc7f1db584b,rejected,tablet
+phone,12,23ed6b92418d3de9,rejected,media player
+phone,13,091fd0f4661b5d8c,test,
+phone,14,790eee59b6d73abe,test,
+phone,15,183025437834c0e0,test,
+phone,16,037753b46a434578,rejected,phones taken apart
+phone,17,fdebb21ab3e1af71,rejected,drawing
+phone,18,a644c4c46d7c0b0f,test,
+phone,19,d00abe934434f5a7,test,
+phone,20,306052878db85710,test,
+phone,21,c5c091ca1cd55bd2,test,
+phone,22,6332e4305f57bf64,test,
+phone,23,237d2d432094e2b0,test,
+phone,24,71be2375ebf91f90,test,
+phone,25,828c22b32bc597b4,test,
+phone,26,07896440cd7993a3,test,
+phone,27,14eaab08037c5b17,test,
+phone,28,2fe430563929baff,test,
+phone,29,7c43ef31c9d93b74,test,
+phone,30,24eb68e24b598e95,test,
+phone,31,f8687bab62acc83e,rejected,"blurry; shows a PDA, not clearly a phone"
+phone,32,5c3b156a7de138d8,test,
+phone,33,acc8ab62b25ce138,test,
+phone,34,4f7d7633cb229392,test,
+phone,35,b523700ead34cac5,test,
+phone,36,8395baf7e9317f0a,demo,
+phone,37,591039865a4d874a,rejected,iPod
+phone,38,5a2a0152b75adfac,test,
+phone,39,f3fd1a4c02e1e267,not needed,
+phone,40,04e9f42b51f842aa,not needed,
+phone,41,857b6398458a0474,not needed,
+phone,42,c5f2ec4c36aa19ed,not needed,
+phone,43,a19ea8b9aa84053f,rejected,tablet
+phone,44,376dfa2482e163c5,not needed,
+phone,45,cb63954545e8bf86,not needed,
+phone,46,224cf3448b92b198,not needed,
+phone,47,238a382ab95a7e2d,rejected,toy
+phone,48,129864e9047a100c,not needed,
+phone,49,47c7dbe9da3c8c87,not needed,
+phone,50,e1cd5c924f8d337b,not needed,
+phone,51,71f63e7c8fcec125,not needed,
+phone,52,36e6d23204d9fd26,not needed,
+phone,53,5185966a8046f472,not needed,
+phone,54,5f221d9fb704bcdc,not needed,
+phone,55,6abb8ddf5bd0ac6d,not needed,

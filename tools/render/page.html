@@ -1,0 +1,205 @@
+<!doctype html>
+<!--
+  DLCV final project — render tool, page side (milestones 2–4: normalise, seeded random camera, light and background,
+  model files and the code-built Snow town / Columbia objects).
+  DATA-GENERATION TOOL WRITTEN BY CLAUDE (AI), at Heramb's request, 1 Dec 2026. Not part of the submitted notebook;
+  disclose in the report's AI-use note. Driven by render.mjs, which serves this page and saves what it POSTs.
+  URL params: ?model=<path under Build, or code:<kind>:<name>>&n=<views>&seed=<int>
+              &dir=<sub-folder to save into>&prefix=<file name prefix; omit to name files by a random-looking id>
+  code-built kinds: code:snowcar:<f40|defender|countach|gwagon|van|porsche911|mini> · code:snowfir:<plain|snowy>
+                    code:columbia:<park_bench|stone_bench|bike_blue|bike_red|bike_cream>
+-->
+<meta charset="utf-8">
+<title>DLCV render</title>
+<style>html,body{margin:0;background:#000}</style>
+<script type="importmap">
+{ "imports": {
+  "three": "/startup-city/vendor/three-0.169.0/three.module.min.js",
+  "three/addons/": "/startup-city/vendor/three-0.169.0/addons/" } }
+</script>
+<script type="module">
+import * as THREE from 'three';
+import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js';
+
+const SIZE = 256;
+const q = new URLSearchParams(location.search);
+const MODEL = q.get('model') ?? '/startup-city/assets/nvidia/coffee_mug.glb';
+const N = Math.max(1, +(q.get('n') ?? 1));
+const SEED = +(q.get('seed') ?? 1);
+const PREFIX = q.get('prefix');            // null → id naming (batch runs)
+const DIR = q.get('dir') ?? '';
+
+// ---- camera ranges (one place to change them) ----
+const CAM = {
+  azimuth: [0, 360],      // degrees, all the way round
+  elevation: [5, 60],     // degrees above the horizon (people photograph objects from slightly above; flat things from higher)
+  fill: [0.5, 0.9],       // fraction of the frame the object's outline spans (its larger side)
+  fov: [35, 60],          // vertical field of view, degrees (phone main lens ≈ 50–65 diagonal)
+  roll: [-5, 5],          // degrees of camera tilt
+  shift: 0.08,            // max off-centre placement, as a fraction of the frame
+};
+
+// ---- lighting ranges ----
+const LIGHT = {
+  sunIntensity: [0.8, 4.0],    // the one directional "sun"
+  sunElevation: [15, 80],      // degrees above the horizon
+  kelvin: [3000, 8000],        // warm (indoor bulb) → cool (overcast daylight)
+  hemiIntensity: [0.4, 1.8],   // soft sky/ground fill
+  fillChance: 0.5,             // sometimes a second, weaker light from another side
+  exposure: [0.8, 1.25],
+};
+// ---- background ranges: plain colour or a soft vertical gradient (real-photo backgrounds are the next level) ----
+const BG = { gradientChance: 0.5, saturation: [0, 0.45], lightness: [0.12, 0.9] };
+
+// colour temperature → RGB (Tanner Helland's approximation of the black-body curve)
+function kelvinRGB(k) {
+  const t = k / 100; let r, g, b;
+  if (t <= 66) { r = 255; g = 99.47 * Math.log(t) - 161.12; b = t <= 19 ? 0 : 138.52 * Math.log(t - 10) - 305.04; }
+  else { r = 329.70 * Math.pow(t - 60, -0.1332); g = 288.12 * Math.pow(t - 60, -0.0755); b = 255; }
+  const cl = (x) => Math.min(255, Math.max(0, x)) / 255;
+  return new THREE.Color(cl(r), cl(g), cl(b));
+}
+const hex = (c) => '#' + c.getHexString();
+
+// seeded random numbers (mulberry32): the same seed always gives the same image
+function rng(seed) { let a = seed >>> 0; return () => { a = (a + 0x6d2b79f5) >>> 0; let t = a; t = Math.imul(t ^ (t >>> 15), t | 1); t ^= t + Math.imul(t ^ (t >>> 7), t | 61); return ((t ^ (t >>> 14)) >>> 0) / 4294967296; }; }
+const between = (r, [lo, hi]) => lo + (hi - lo) * r();
+const MODEL_HASH = [...MODEL].reduce((h, ch) => Math.imul(h ^ ch.charCodeAt(0), 16777619) >>> 0, 2166136261);   // FNV-1a of the model path
+
+// ---- loaders ----
+async function loadModel(spec) {
+  if (!spec.startsWith('code:')) return (await new GLTFLoader().loadAsync(spec)).scene;
+  const [, kind, name] = spec.split(':');
+  if (kind === 'snowcar') {   // Snow town's cars: studio/living-scene-kit/kit/vehicles/models/<name>.js → build<Fn>({}).group
+    const FN = { f40: 'F40', defender: 'Defender', countach: 'Countach', gwagon: 'GWagon', van: 'Van', porsche911: '911', mini: 'Mini' }[name];
+    const m = await import(`/studio/living-scene-kit/kit/vehicles/models/${name}.js`);
+    return m['build' + FN]({}).group;
+  }
+  if (kind === 'snowfir') {   // Snow town's fir: makeFirs(K) with a minimal stand-in K, one 6 m tree; 'plain' hides the snow pads
+    const { makeFirs } = await import('/studio/living-scene-kit/kit/scenery/firs.js');
+    const g = new THREE.Group(), fr = rng(77), K = { scene: g, snowify: () => {}, rnd: fr, P: { trees: {} } };
+    makeFirs(K); K.fir(0, 0, 6); K.firsFinish?.();
+    if (name === 'plain') K.TREECAP.visible = false;
+    return g;
+  }
+  if (kind === 'columbia') {  // Columbia's benches and bike live inside places/columbia.details.js: run just those parts
+    const src = await (await fetch('/studio/living-scene-kit/places/columbia.details.js')).text();
+    const cut = (a, b) => { const i = src.indexOf(a), j = src.indexOf(b, i); if (i < 0 || j < 0) throw new Error('columbia.details.js changed: ' + a); return src.slice(i, j); };
+    const code = 'const L = {}, S = 1;\n' + cut('  const C = (h) =>', '  const canvasTex') + cut('  const IRON = C(', '  const LEAFC') +
+      cut('    const bike = (x, z, ry, col) =>', '    bike(RX + 0.25') + '\nreturn { PARK, STONEB, bike, parts, C };';
+    const X = new Function('THREE', 'q', 'K', code)(THREE, rng(2611), {});
+    let geos;
+    if (name === 'park_bench') geos = X.PARK; else if (name === 'stone_bench') geos = X.STONEB;
+    else { const col = { bike_blue: 0x2c4a6e, bike_red: 0x8c2a24, bike_cream: 0xb8b2a4 }[name]; X.parts.length = 0; X.bike(0, 0, 0, X.C(col)); geos = X.parts; }
+    const { mergeGeometries } = await import('three/addons/utils/BufferGeometryUtils.js');
+    const g = new THREE.Group(); g.add(new THREE.Mesh(mergeGeometries(geos), new THREE.MeshStandardMaterial({ vertexColors: true, roughness: 0.8 })));
+    return g;
+  }
+  throw new Error('unknown model spec ' + spec);
+}
+
+try {
+  const renderer = new THREE.WebGLRenderer({ antialias: true, preserveDrawingBuffer: true });
+  renderer.setSize(SIZE, SIZE); renderer.setPixelRatio(1);
+  renderer.outputColorSpace = THREE.SRGBColorSpace;
+  renderer.toneMapping = THREE.AgXToneMapping;
+  document.body.appendChild(renderer.domElement);
+
+  const scene = new THREE.Scene();
+  const hemi = new THREE.HemisphereLight(0xffffff, 0x444448, 1.5); scene.add(hemi);
+  const sun = new THREE.DirectionalLight(0xffffff, 2.5); scene.add(sun);
+  const fillL = new THREE.DirectionalLight(0xffffff, 0); scene.add(fillL);
+  const bgCanvas = document.createElement('canvas'); bgCanvas.width = bgCanvas.height = SIZE;
+  const bgTex = new THREE.CanvasTexture(bgCanvas); bgTex.colorSpace = THREE.SRGBColorSpace; scene.background = bgTex;
+
+  // ---- load (model file or code-built object) ----
+  const model = await loadModel(MODEL);
+  model.updateMatrixWorld(true);
+
+  // ---- the model's real outline: up to ~20k vertex samples in world space, instanced copies included
+  //      (box corners overstate round or thin shapes, and Box3 misses instanced meshes) ----
+  const pts = [], v = new THREE.Vector3(), im = new THREE.Matrix4();
+  const meshes = []; model.traverse((o) => { if (o.isMesh && o.visible && o.geometry?.attributes.position) meshes.push(o); });
+  let total = 0; for (const o of meshes) total += o.geometry.attributes.position.count * (o.isInstancedMesh ? o.count : 1);
+  if (!total) throw new Error('model has no visible geometry');
+  const step = Math.max(1, Math.ceil(total / 20000));
+  for (const o of meshes) {
+    const pa = o.geometry.attributes.position, copies = o.isInstancedMesh ? o.count : 1;
+    let k = 0;
+    for (let j = 0; j < copies; j++) {
+      if (o.isInstancedMesh) o.getMatrixAt(j, im);
+      for (let i = 0; i < pa.count; i++, k++) if (k % step === 0) {
+        v.fromBufferAttribute(pa, i); if (o.isInstancedMesh) v.applyMatrix4(im); pts.push(v.applyMatrix4(o.matrixWorld).clone());
+      }
+    }
+  }
+
+  // ---- normalise: centred on x/z, standing on y = 0, largest side = 1 unit ----
+  const raw = new THREE.Box3().setFromPoints(pts), size = raw.getSize(new THREE.Vector3()), c = raw.getCenter(new THREE.Vector3());
+  const s = 1 / Math.max(size.x, size.y, size.z), off = new THREE.Vector3(-c.x, -raw.min.y, -c.z);
+  const holder = new THREE.Group(); holder.add(model); holder.scale.setScalar(s); model.position.add(off); scene.add(holder);
+  holder.updateMatrixWorld(true);
+  for (const p of pts) p.add(off).multiplyScalar(s);
+  const centre = new THREE.Box3().setFromPoints(pts).getCenter(new THREE.Vector3());
+
+  const camera = new THREE.PerspectiveCamera(45, 1, 0.005, 100);
+  const views = [];
+  for (let i = 0; i < N; i++) {
+    const seed = (MODEL_HASH ^ (SEED * 1000 + i)) >>> 0, r = rng(seed);   // depends on the model too, so models don't share views
+    const az = between(r, CAM.azimuth), el = between(r, CAM.elevation), fill = between(r, CAM.fill);
+    const fov = between(r, CAM.fov), roll = between(r, CAM.roll), sx = (r() * 2 - 1) * CAM.shift, sy = (r() * 2 - 1) * CAM.shift;
+    const dir = new THREE.Vector3().setFromSphericalCoords(1, THREE.MathUtils.degToRad(90 - el), THREE.MathUtils.degToRad(az));
+    camera.fov = fov; camera.updateProjectionMatrix();
+
+    // lighting (drawn after the camera, so a seed's camera never changes when light ranges change)
+    const sunAz = between(r, [0, 360]), sunEl = between(r, LIGHT.sunElevation), kelvin = between(r, LIGHT.kelvin);
+    const sunI = between(r, LIGHT.sunIntensity), hemiI = between(r, LIGHT.hemiIntensity), exposure = between(r, LIGHT.exposure);
+    const sunCol = kelvinRGB(kelvin);
+    sun.position.setFromSphericalCoords(5, THREE.MathUtils.degToRad(90 - sunEl), THREE.MathUtils.degToRad(sunAz));
+    sun.color.copy(sunCol); sun.intensity = sunI;
+    hemi.intensity = hemiI; hemi.color.copy(sunCol).lerp(new THREE.Color(1, 1, 1), 0.5); hemi.groundColor.setHSL(r(), 0.1, between(r, [0.1, 0.35]));
+    const hasFill = r() < LIGHT.fillChance, fillAz = sunAz + 180 + between(r, [-60, 60]);
+    fillL.intensity = hasFill ? sunI * between(r, [0.15, 0.45]) : 0;
+    fillL.position.setFromSphericalCoords(5, THREE.MathUtils.degToRad(90 - between(r, [10, 50])), THREE.MathUtils.degToRad(fillAz));
+    fillL.color.copy(kelvinRGB(between(r, LIGHT.kelvin)));
+    renderer.toneMappingExposure = exposure;
+
+    // background
+    const isGrad = r() < BG.gradientChance;
+    const c1 = new THREE.Color().setHSL(r(), between(r, BG.saturation), between(r, BG.lightness));
+    const c2 = isGrad ? new THREE.Color().setHSL(r(), between(r, BG.saturation), between(r, BG.lightness)) : c1;
+    const g2 = bgCanvas.getContext('2d'), grad = g2.createLinearGradient(0, 0, 0, SIZE);
+    grad.addColorStop(0, hex(c1)); grad.addColorStop(1, hex(c2)); g2.fillStyle = grad; g2.fillRect(0, 0, SIZE, SIZE);
+    bgTex.needsUpdate = true;
+
+    // distance: start far, then rescale until the projected outline spans `fill` of the frame (3 passes converge)
+    let dist = 3;
+    for (let k = 0; k < 3; k++) {
+      camera.position.copy(centre).addScaledVector(dir, dist); camera.up.set(0, 1, 0); camera.lookAt(centre); camera.updateMatrixWorld(true);
+      let ext = 0; for (const p of pts) { const w = p.clone().project(camera); ext = Math.max(ext, Math.abs(w.x), Math.abs(w.y)); }
+      dist *= ext / fill;
+    }
+    camera.position.copy(centre).addScaledVector(dir, dist);
+    camera.lookAt(centre);
+    camera.rotateZ(THREE.MathUtils.degToRad(roll));                    // tilt
+    camera.setViewOffset(SIZE, SIZE, -sx * SIZE / 2, sy * SIZE / 2, SIZE, SIZE);   // off-centre placement without changing the view angle
+    camera.updateProjectionMatrix();
+
+    renderer.render(scene, camera);
+    camera.clearViewOffset();
+
+    const out = PREFIX ? `${PREFIX}_${String(i).padStart(3, '0')}.jpg` : `${seed.toString(16).padStart(8, '0')}.jpg`;   // ids carry no class name
+    const blob = await new Promise((res) => renderer.domElement.toBlob(res, 'image/jpeg', 0.9));
+    const rr = await fetch('/save/' + (DIR ? encodeURIComponent(DIR) + '/' : '') + encodeURIComponent(out), { method: 'POST', body: blob });
+    if (!rr.ok) throw new Error('save failed: ' + rr.status);
+    const f = (x, d = 2) => +x.toFixed(d);
+    views.push({ file: out, seed, azimuth: f(az, 1), elevation: f(el, 1), fill: f(fill), fov: f(fov, 1), roll: f(roll, 1), shift_x: f(sx, 3), shift_y: f(sy, 3), distance: f(dist, 3),
+      sun_azimuth: f(sunAz, 1), sun_elevation: f(sunEl, 1), sun_kelvin: Math.round(kelvin), sun_intensity: f(sunI), hemi_intensity: f(hemiI),
+      fill_light: hasFill ? f(fillL.intensity) : 0, exposure: f(exposure), bg: isGrad ? 'gradient' : 'plain', bg_top: hex(c1), bg_bottom: hex(c2) });
+  }
+  window.result = { ok: true, model: MODEL, views };
+} catch (e) {
+  window.result = { ok: false, error: String(e && e.stack || e) };
+}
+window.done = true;
+</script>
