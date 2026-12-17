@@ -8,6 +8,8 @@ Three networks are trained on 1,103 renders of models from the Startup City app 
 desk/table, laptop, phone) and tested on 210 real photos from Open Images V7. Two baselines need no training on renders.
 In this setup the renders did not help: the more of the network was trained on them, the worse it did on real photos.
 
+**Report:** [report/htc2119_DLCV_final_report.pdf](report/htc2119_DLCV_final_report.pdf) · **Video (2:46):** [report/htc2119_DLCV_video.mp4](report/htc2119_DLCV_video.mp4)
+
 ## Results
 | Model | Held-out renders (mean per class) | Real photos | 95% interval |
 |---|---|---|---|
@@ -41,4 +43,4 @@ See [data/README.md](data/README.md) for sources, licences and the split.
 ## Use of AI tools
 Claude (Anthropic) wrote the data tools and most of the notebook, and ran it. The training loop and the ResNet-18 models are
 adapted from the [PyTorch transfer learning tutorial](https://docs.pytorch.org/tutorials/beginner/transfer_learning_tutorial.html)
-by Sasank Chilamkurthy. The small CNN is adapted from Homework 4. The report has the full list.
+by Sasank Chilamkurthy. The small CNN is adapted from Homework 4.
